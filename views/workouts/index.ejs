@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+
+<body>
+    <h1>My Workouts</h1>
+    <a href="/workouts/new">Log New Workout</a>
+    <br><br>
+
+    <% if (workouts.length === 0) { %>
+        <p>You haven't logged any workouts yet.</p>
+    <% } else { %>
+        <div class="workouts">
+            <% workouts.forEach(workout => { %>
+                <div class="workout-card">
+                    <a href="/workouts/<%= workout._id %>">
+                        <strong><%= workout.title %></strong>
+                    </a>
+                    <p><%= workout.date.toDateString() %></p>
+                    <p><%= workout.exercises.length %> exercises</p>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</body>
+</html>

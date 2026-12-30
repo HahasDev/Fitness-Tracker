@@ -76,7 +76,6 @@ const signUp = async (req, res) => {
     // validation logic
 
     const user = await User.create(req.body);
-    res.send(`Thanks for signing up ${user.username}`);
 
     req.session.user = {
         username: user.username,

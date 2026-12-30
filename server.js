@@ -9,6 +9,7 @@ const methodOverride = require("method-override")
 const morgan = require("morgan")
 const session = require('express-session');
 const authCtrl = require('./controllers/auth')
+const workoutsCtrl = require('./controllers/workouts')
 const { MongoStore } = require("connect-mongo");
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
@@ -55,6 +56,11 @@ app.post('/auth/sign-in', authCtrl.signIn)
 app.delete('/auth/sign-out', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
+app.get('/workouts', isSignedIn, workoutsCtrl.index)
+app.get('/workouts/new', isSignedIn, workoutsCtrl.newWorkout)
+app.post('/workouts', isSignedIn, workoutsCtrl.createWorkout)
+app.get('/workouts/:workoutId', isSignedIn, workoutsCtrl.show)
+app.post('/workouts/:workoutId/exercises', isSignedIn, workoutsCtrl.addExercise)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

@@ -9,7 +9,14 @@ const userSchema = new mongoose.Schema({
         type: String, 
         required: true
     },
-  
+    displayName: {
+        type: String,
+        required: true
+    },
+    fitnessGoal: {
+        type: String
+    }
+
 
 }, {timestamps: true})
 

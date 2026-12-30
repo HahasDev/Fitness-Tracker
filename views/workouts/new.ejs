@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+
+<body>
+    <h1>Log New Workout</h1>
+    <a href="/workouts">Back to My Workouts</a>
+
+    <div class="workout-card">
+        <form action="/workouts" method="POST">
+        <br>
+        <label for="title">Workout Title</label>
+        <input type="text" name="title" id="title" required>
+        <br><br>
+
+        <label for="date">Date</label>
+        <input type="date" name="date" id="date" required>
+        <br><br>
+
+        <label for="duration">Duration (minutes)</label>
+        <input type="number" name="duration" id="duration" min="0">
+        <br><br>
+
+        <label for="category">Category</label>
+        <select name="category" id="category">
+            <option value="">-- Select a category --</option>
+            <option value="Strength">Strength</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Flexibility">Flexibility</option>
+            <option value="Endurance">Endurance</option>
+            <option value="body composition">Body Composition</option>
+            <option value="Other">Other</option>
+        </select>
+        <br><br>
+
+        <label for="note">Notes</label>
+        <textarea name="note" id="note" rows="3"></textarea>
+        <br><br>
+
+        <button type="submit">Save Workout</button>
+        </form>
+    </div>
+</body>
+</html>
